@@ -1,4 +1,4 @@
-CT4101 Machine Learning | Kacper Konopka | 22357246 | Milestone 2: Data and Baseline Checkpoint
+CT4101 Machine Learning | Kacper Konopka | 22357246 | Final portofolio
 
 **Repository:** 
 https://github.com/Kacpya/CT4101_MachineLearningPortofolio
@@ -14,6 +14,9 @@ By only using information available on a games store page at launch can we predi
 well_received = 1 if positive / (postive + negative) >= 0.80, only for games with atleast 50 reviews.
 
 **Repository contents:** 
+notebooks/final_notebook.ipynb: Calibration, Ablation, responsible ML, recommendation, final conclusion
+data/README.md: info on how to get the dataset.
+reports/: final report
 notebooks/milestone3_notebook.ipynb:   Milestone 3: model comparison, tuning, results, visualisations, error analysis, draft conclusion.
 milestone2_notebook.ipynb:      Data audit, cleaning, evaluation design, leakage register, preprocessing pipeline and baseline results.
 download_data.py:               Downloads games.csv from Hugging Face into data/
@@ -31,7 +34,7 @@ python -m pip install -r requirements.txt
 python download_data.py
 
 **Running notebook in vs code:**
-1. Open milestone2_notebook.ipynb.
+1. Open notebooks/final_notebook.ipynb
 2. Click Select Kernel and choose the .venv environment.
 3. Click Restart, then Run All.
 
@@ -124,6 +127,10 @@ F1:         0.518
 Accuracy:   0.554
 ```
 
+- the ablation (removing dlc_count changes test PR-AUC by only 0.003)
+- the calibration finding (predictions average about 0.46 against an actual 0.316)
+- the recommendation (do not deploy)
+
 **Current best model:** gradient boosting (scikit-learn `HistGradientBoostingClassifier`). Its lead over the other learned models is small.
 
 **Main limitation:** at the chosen threshold the best model wrongly flags 54% of well-received games, most often cheap games, indie and action games and games from first-time developers.
@@ -133,6 +140,7 @@ Accuracy:   0.554
  - Raw file never edited, every step is done in the code
  - Package versions are in requirements.txt and printed at the top of the notebook
 
+**Responsible use**: Research use only for assessment and grading.
 **AI Assistance**
 - Github copilot was used for assisting with writing the python code, fixing bugs and writing comments on the code.
 - Claude (Anthropic) was used to assist me with the structure of the notebook when I was stuck on what steps I should take next. It also helped me understand my results when I was stuck.
